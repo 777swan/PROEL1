@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotating Plum Circle</title>
+<style>
+:root{color-scheme:light dark;--bg:#faf6fb}
+@media (prefers-color-scheme:dark){:root{--bg:#14101a}}
+html,body{margin:0;height:100%;background:var(--bg);display:flex;align-items:center;justify-content:center}
+svg{max-width:100%;height:auto;display:block}
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="A rotating plum circle">
+<defs>
+<radialGradient id="plum" cx="35%" cy="30%" r="80%">
+<stop offset="0" stop-color="#b86bb0"/><stop offset=".55" stop-color="#8e4585"/><stop offset="1" stop-color="#5a2556"/>
+</radialGradient>
+</defs>
+<g>
+<animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="6s" repeatCount="indefinite"/>
+<circle cx="150" cy="150" r="110" fill="url(#plum)"/>
+<circle cx="150" cy="150" r="110" fill="none" stroke="#dda0d6" stroke-opacity=".5" stroke-width="3" stroke-dasharray="14 10" stroke-linecap="round"/>
+<circle cx="150" cy="70" r="14" fill="#f3d6ef"/>
+<circle cx="150" cy="150" r="26" fill="#5a2556" />
+</g>
+</svg>
+</body></html>
