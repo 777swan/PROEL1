@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 Canvas Shapes</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f5f7;--fg:#222;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16161a;--fg:#eee;--card:#23232a}}
+body{margin:0;padding:24px;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif}
+h1{text-align:center;font-size:20px;margin:0 0 20px}
+.grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:960px;margin:0 auto}
+figure{margin:0;background:var(--card);padding:10px;border-radius:10px;text-align:center}
+canvas{display:block;width:200px;height:200px}
+figcaption{margin-top:6px;font-size:14px}
+</style></head><body>
+<h1>HTML5 Canvas Shapes (200 × 200)</h1>
+<div class="grid" id="grid"></div>
+<script>
+const C = 100, R = 85;
+function poly(ctx, n, rot) {
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const a = rot + i * 2 * Math.PI / n;
+    const x = C + R * Math.cos(a), y = C + R * Math.sin(a);
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.closePath();
+}
+const shapes = [
+  ["Circle", "#e63946", c => { c.beginPath(); c.arc(C, C, R, 0, Math.PI * 2); }],
+  ["Square", "#f4a261", c => { c.beginPath(); c.rect(20, 20, 160, 160); }],
+  ["Triangle", "#e9c46a", c => poly(c, 3, -Math.PI / 2)],
+  ["Pentagon", "#2a9d8f", c => poly(c, 5, -Math.PI / 2)],
+  ["Hexagon", "#457b9d", c => poly(c, 6, 0)],
+  ["Octagon", "#6a4c93", c => poly(c, 8, Math.PI / 8)],
+  ["Decagon", "#d6336c", c => poly(c, 10, -Math.PI / 2)],
+  ["Parallelogram", "#3a9d23", c => { c.beginPath(); c.moveTo(60, 45); c.lineTo(185, 45); c.lineTo(140, 155); c.lineTo(15, 155); c.closePath(); }]
+];
+const grid = document.getElementById("grid");
+for (const [name, color, draw] of shapes) {
+  const fig = document.createElement("figure");
+  const cv = document.createElement("canvas");
+  cv.width = 200; cv.height = 200;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = color;
+  draw(ctx);
+  ctx.fill();
+  const cap = document.createElement("figcaption");
+  cap.textContent = name;
+  fig.append(cv, cap);
+  grid.appendChild(fig);
+}
+</script>
+</body></html>
